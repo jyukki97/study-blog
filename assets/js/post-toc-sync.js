@@ -67,13 +67,22 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (focusButton) {
-    const saved = localStorage.getItem(focusStorageKey) === 'on';
+    let saved = false;
+    try {
+      saved = localStorage.getItem(focusStorageKey) === 'on';
+    } catch (_) {
+      // 저장소가 차단되어도 현재 페이지의 집중 모드는 사용할 수 있다.
+    }
     applyFocusMode(saved);
 
     focusButton.addEventListener('click', function () {
       const next = !document.body.classList.contains('focus-mode');
       applyFocusMode(next);
-      localStorage.setItem(focusStorageKey, next ? 'on' : 'off');
+      try {
+        localStorage.setItem(focusStorageKey, next ? 'on' : 'off');
+      } catch (_) {
+        // 저장할 수 없는 환경에서는 현재 페이지에만 설정을 적용한다.
+      }
     });
   }
 

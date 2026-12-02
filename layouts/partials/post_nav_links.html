@@ -64,7 +64,8 @@
 {{- end }}
 
 {{- if and (gt $currentOrder 0) (or $prevPage $nextPage) }}
-<p class="project-series-progress"><strong>{{ $project }}</strong> 시리즈 {{ $currentOrder }}/{{ len $pages }} · <a href="{{ printf "/projects/%s/" ($project | urlize) | relURL }}">시리즈 허브</a></p>
+{{- $hub := site.GetPage (printf "/projects/%s" ($project | urlize)) }}
+<p class="project-series-progress"><strong>{{ $project }}</strong> 시리즈 {{ $currentOrder }}/{{ len $pages }}{{ with $hub }} · <a href="{{ .RelPermalink }}">시리즈 허브</a>{{ end }}</p>
 <nav class="paginav" aria-label="프로젝트 시리즈 이전/다음 글">
     {{- with $prevPage }}
     <a class="prev" rel="prev" href="{{ .RelPermalink }}" aria-label="이전 시리즈 글: {{ .Title }}">

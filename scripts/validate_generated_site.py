@@ -162,6 +162,22 @@ def json_ld_items(blocks: list[str], rel: Path, errors: list[str]) -> list[dict]
     return items
 
 
+def json_ld_local_urls(value: object) -> list[str]:
+    if isinstance(value, str):
+        parsed = urlsplit(value.strip())
+        if value.startswith("/") or (
+            parsed.scheme in {"http", "https"}
+            and parsed.hostname in {SITE_HOST, f"www.{SITE_HOST}"}
+        ):
+            return [value]
+        return []
+    if isinstance(value, dict):
+        return [url for child in value.values() for url in json_ld_local_urls(child)]
+    if isinstance(value, list):
+        return [url for child in value for url in json_ld_local_urls(child)]
+    return []
+
+
 def validate_article_schema(items: list[dict], rel: Path, canonical: str, errors: list[str]) -> None:
     """글 페이지가 검색 결과에 필요한 Article 계열 JSON-LD를 갖는지 확인한다."""
 
@@ -252,6 +268,12 @@ def validate(public_dir: Path) -> tuple[list[str], list[str]]:
                 canonical_to_pages.setdefault(parser.canonicals[0], []).append(rel)
 
         schema_items = json_ld_items(parser.json_ld_blocks, rel, errors)
+        # JSON-LD의 내부 URL은 HTML 링크 수집기에 잡히지 않으므로 별도 검증한다.
+        for raw_url in json_ld_local_urls(schema_items):
+            target = local_target(raw_url)
+            if target is not None and not target_exists(public_dir, target):
+                errors.append(f"[json-ld] 없는 내부 URL {raw_url!r}: {rel}")
+
         if parser.meta_values.get("og:type") == ["article"] and len(parser.canonicals) == 1:
             validate_article_schema(schema_items, rel, parser.canonicals[0], errors)
             # 제목이 달라도 description이 재사용되면 검색 결과와 소셜 카드가

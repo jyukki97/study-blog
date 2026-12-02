@@ -24,6 +24,7 @@
 {{- end -}}
 {{- $lang := .Site.Language.Lang | default "ko-kr" -}}
 {{- $locale := replace $lang "-" "_" -}}
+{{- if eq $locale "ko" -}}{{- $locale = "ko_KR" -}}{{- end -}}
 {{- $authorName := site.Params.author | default site.Title -}}
 {{- /* Open Graph의 section에는 내부 디렉터리명보다 독자가 이해할 수 있는
       첫 분류를 우선 제공한다. category가 없는 기존 글은 section을 fallback으로

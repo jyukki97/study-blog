@@ -94,6 +94,11 @@ def build_content_routes() -> tuple[set[str], dict[str, set[Path]]]:
 
         # front matter custom url, aliases 지원
         if fm:
+            # Hugo가 생성하는 taxonomy 경로도 실제 콘텐츠에서 확인된 값만 인정한다.
+            for field in ("tags", "categories"):
+                for term in extract_inline_string_list(fm, field):
+                    slug = re.sub(r"\s+", "-", term.strip().lower())
+                    routes.add(normalize_route(f"/{field}/{slug}/"))
             custom_url = extract_custom_url(fm)
             if custom_url:
                 normalized_custom = normalize_route(custom_url)

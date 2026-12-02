@@ -131,8 +131,8 @@
                          data-title="{{ .Title | lower }}"
                          data-summary="{{ with .Description }}{{ . | plainify | lower }}{{ else }}{{ .Summary | plainify | lower }}{{ end }}">
                     {{ if .Params.cover.image }}
-                        <a class="post-cover" href="{{ .Permalink }}">
-                            <img src="{{ .Params.cover.image | absURL }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+                        <a class="post-cover" href="{{ .Permalink }}" aria-label="{{ .Title }} 읽기">
+                            <img src="{{ .Params.cover.image | absURL }}" alt="" loading="lazy" decoding="async">
                         </a>
                     {{ else }}
                         <a class="post-cover no-image no-image-{{ .Section }}" href="{{ .Permalink }}">

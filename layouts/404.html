@@ -85,11 +85,14 @@
     text-decoration: none;
   }
 
-  .not-found-action:hover,
-  .not-found-action:focus-visible {
+  .not-found-action:hover {
     border-color: #8a67b8;
-    outline: 2px solid transparent;
     transform: translateY(-2px);
+  }
+
+  .not-found-action:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 
   .not-found-action-primary {

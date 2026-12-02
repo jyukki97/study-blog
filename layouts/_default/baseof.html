@@ -20,9 +20,7 @@
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
-    {{ if .Site.Params.enableSearch }}
-    {{ partialCached "search.html" . }}
-    {{ end }}
+    {{/* 검색 UI는 header partial에서 제공한다. 중복 ID 출력을 피한다. */}}
 </body>
 
 </html>

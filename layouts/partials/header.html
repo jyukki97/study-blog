@@ -93,7 +93,7 @@
             {{- $is_etc := eq .Name "etc" }}
             {{- $is_active := false }}
             {{- if $is_projects }}
-            {{- $is_active = or (eq $menu_item_url $page_url) (hasPrefix $page_url "/projects/") }}
+            {{- $is_active = or (eq $menu_item_url $page_url) (eq $currentPage.Section "projects") }}
             {{- else if $is_learning }}
             {{- $is_active = or (eq $menu_item_url $page_url) (eq $currentPage.Section "learning") }}
             {{- else if $is_posts }}

@@ -1,8 +1,12 @@
-{{- with .cxt}} {{/* Apply proper context from dict */}}
-{{- if (and .Params.cover.image (not $.isHidden)) }}
+{{- $cover := . }}
+{{- if not (reflect.IsMap .) }}
+    {{- $cover = dict "cxt" . "IsSingle" false "isHidden" false }}
+{{- end }}
+{{- with $cover.cxt }}
+{{- if (and .Params.cover.image (not $cover.isHidden)) }}
 <figure class="entry-cover">
-    {{- $loading := cond $.IsSingle "eager" "lazy" }}
-    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
+    {{- $loading := cond $cover.IsSingle "eager" "lazy" }}
+    {{- $addLink := (and site.Params.cover.linkFullImages $cover.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
     {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
     {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
@@ -20,7 +24,7 @@
     {{- end -}}
 
     {{- /*  Display Caption  */}}
-    {{- if $.IsSingle }}
+    {{- if $cover.IsSingle }}
         {{ with .Params.cover.caption -}}
             <figcaption>{{ . | markdownify }}</figcaption>
         {{- end }}

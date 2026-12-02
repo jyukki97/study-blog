@@ -28,7 +28,8 @@
   {{- end -}}
   {{- $relatedInSeries = where $relatedInSeries "Section" .Section -}}
   {{- if $seriesName -}}
-    {{- $relatedInSeries = sort $relatedInSeries "Params.series_order" "asc" -}}
+    {{- /* 이전/다음 내비게이션과 동일한 발행일 순서를 사용한다. */ -}}
+    {{- $relatedInSeries = sort $relatedInSeries "Date" "asc" -}}
   {{- else -}}
     {{- $relatedInSeries = sort $relatedInSeries "Date" "asc" -}}
   {{- end -}}

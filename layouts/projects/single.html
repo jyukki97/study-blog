@@ -8,10 +8,10 @@
             <div class="floating-element"></div>
         </div>
         <div class="hero-content">
-            <nav class="project-breadcrumb">
-                <a href="/projects/">Projects</a>
-                <span class="separator">→</span>
-                <span class="current">{{ .Title }}</span>
+            <nav class="project-breadcrumb" aria-label="현재 위치">
+                <a href="{{ "projects/" | relLangURL }}">Projects</a>
+                <span class="separator" aria-hidden="true">→</span>
+                <span class="current" aria-current="page">{{ .Title }}</span>
             </nav>
             
             <div class="project-header-main">

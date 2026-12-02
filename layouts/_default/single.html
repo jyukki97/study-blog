@@ -313,7 +313,7 @@
           {{- if $cover }}
           <div class="related-post-image">
             <a href="{{ .RelPermalink }}" aria-label="{{ .Title }} 읽기">
-              <img src="{{ $cover | absURL }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+              <img src="{{ $cover | absURL }}" alt="" loading="lazy" decoding="async">
             </a>
           </div>
           {{- end }}

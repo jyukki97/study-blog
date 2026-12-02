@@ -1,0 +1,16 @@
+/* 인쇄할 때 긴 코드와 URL이 용지 밖으로 잘리지 않도록 한다. */
+@media print {
+    .post-content pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow: visible;
+    }
+
+    .post-content a {
+        overflow-wrap: anywhere;
+    }
+
+    .post-content :is(h2, h3, h4) {
+        break-after: avoid-page;
+    }
+}

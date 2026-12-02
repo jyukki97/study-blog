@@ -252,7 +252,7 @@ class CommentSystem {
         const commentsSection = document.getElementById('comments');
         if (commentsSection) {
             commentsSection.scrollIntoView({ 
-                behavior: 'smooth',
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
                 block: 'start'
             });
             this.showNotification('댓글 섹션으로 이동했습니다.', 'info', 2000);
@@ -316,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // URL 해시가 #comments인 경우 스크롤
 if (window.location.hash === '#comments') {
     setTimeout(() => {
-        document.getElementById('comments')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('comments')?.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
     }, 1000);
 }
 </script>
