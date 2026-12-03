@@ -109,6 +109,10 @@
   .not-found-home { margin: 1.4rem 0 0; }
   .not-found-home a { color: #8060aa; font-weight: 700; }
 
+  @media (prefers-reduced-motion: reduce) {
+    .not-found-action:hover { transform: none; }
+  }
+
   @media (max-width: 680px) {
     .not-found-actions { grid-template-columns: 1fr; }
     .not-found-action { min-height: auto; }
