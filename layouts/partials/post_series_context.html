@@ -4,7 +4,7 @@
 {{- if $hasContext -}}
   {{- $relatedInSeries := slice -}}
   {{- $seriesNames := slice -}}
-  {{- if $seriesName -}}
+  {{- if and $seriesName (not $projectName) -}}
     {{- if reflect.IsSlice $seriesName -}}
       {{- $seriesNames = $seriesName -}}
     {{- else -}}
@@ -24,7 +24,8 @@
       {{- end -}}
     {{- end -}}
   {{- else if $projectName -}}
-    {{- $relatedInSeries = where .Site.RegularPages "Params.project" $projectName -}}
+    {{- $relatedInSeries = where .Site.RegularPages "Section" "posts" -}}
+    {{- $relatedInSeries = where $relatedInSeries "Params.project" $projectName -}}
   {{- end -}}
   {{- $relatedInSeries = where $relatedInSeries "Section" .Section -}}
   {{- if $seriesName -}}
@@ -51,11 +52,11 @@
   <div class="post-series-context-header">
     <div>
       <p class="post-series-context-eyebrow">시리즈 읽기 맥락</p>
-      <h2>{{ delimit $seriesNames ", " | default $projectName }}</h2>
+      <h2>{{ if $projectName }}{{ $projectName }}{{ else }}{{ delimit $seriesNames ", " }}{{ end }}</h2>
     </div>
     <div class="post-series-context-badges">
       {{- with $projectName }}<span>프로젝트: {{ . }}</span>{{- end }}
-      {{- with $seriesName }}<span>시리즈: {{ delimit $seriesNames ", " }}</span>{{- end }}
+      {{- if and $seriesName (not $projectName) }}<span>시리즈: {{ delimit $seriesNames ", " }}</span>{{- end }}
       {{- if ge $currentIndex 0 }}<span>{{ add $currentIndex 1 }}/{{ len $relatedInSeries }}편</span>{{- end }}
     </div>
   </div>
