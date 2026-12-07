@@ -1208,7 +1208,7 @@
                 });
 
                 const resultsContainer = document.getElementById('mobile-search-results');
-                if (!resultsContainer) return;
+                if (!resultsContainer || document.getElementById('mobile-search-input')?.value.trim() !== query) return;
 
                 if (results.length === 0) {
                     resultsContainer.innerHTML = '<div class="no-results">검색 결과가 없습니다.</div>';
@@ -1229,7 +1229,7 @@
             .catch(error => {
                 console.error('검색 중 오류가 발생했습니다:', error);
                 const resultsContainer = document.getElementById('mobile-search-results');
-                if (resultsContainer) {
+                if (resultsContainer && document.getElementById('mobile-search-input')?.value.trim() === query) {
                     resultsContainer.innerHTML = '<div class="no-results">검색 중 오류가 발생했습니다.</div>';
                     resultsContainer.style.display = 'block';
                 }
@@ -1332,6 +1332,7 @@
                 );
 
                 const resultsContainer = document.getElementById('search-results');
+                if (document.getElementById('search-input').value.trim() !== query) return;
                 if (uniqueResults.length === 0) {
                     resultsContainer.innerHTML = '<div class="no-results">검색 결과가 없습니다.</div>';
                 } else {
@@ -1351,6 +1352,7 @@
             .catch(error => {
                 console.error('검색 중 오류가 발생했습니다:', error);
                 const resultsContainer = document.getElementById('search-results');
+                if (document.getElementById('search-input').value.trim() !== query) return;
                 resultsContainer.innerHTML = '<div class="no-results">검색 중 오류가 발생했습니다.</div>';
                 resultsContainer.classList.add('active');
             });
