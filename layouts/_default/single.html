@@ -359,7 +359,7 @@
   </article>
 
   {{- if (.Param "ShowToc") }}
-  <aside class="toc-sidebar">
+  <aside class="toc-sidebar" aria-label="글 목차">
     {{- partial "toc.html" . }}
   </aside>
   {{- end }}
