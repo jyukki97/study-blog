@@ -1128,10 +1128,11 @@
         mobileInput.focus();
 
         // 모바일 입력창 이벤트 리스너
-        mobileInput.addEventListener('keyup', function (e) {
-            if (e.key === 'Escape') {
-                toggleSearch();
-            } else {
+        mobileInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') toggleSearch();
+        });
+        mobileInput.addEventListener('input', function () {
+            {
                 const query = this.value.trim();
                 if (query.length > 0) {
                     searchMobile(query);
@@ -1295,10 +1296,11 @@
         }
     }
 
-    document.getElementById('search-input').addEventListener('keyup', function (e) {
-        if (e.key === 'Escape') {
-            toggleSearch();
-        } else {
+    document.getElementById('search-input').addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') toggleSearch();
+    });
+    document.getElementById('search-input').addEventListener('input', function () {
+        {
             const query = this.value.trim();
             if (query.length > 0) {
                 search(query);
