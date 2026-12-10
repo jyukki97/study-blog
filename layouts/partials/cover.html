@@ -8,7 +8,7 @@
     {{- $loading := cond $cover.IsSingle "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $cover.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
-    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | default .Title | plainify) }}
     {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
 
     {{- $imgdl := (.Params.cover.image) | absURL }}
