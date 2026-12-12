@@ -19,8 +19,12 @@
   {{- $isDefaultImage = true -}}
 {{- end -}}
 {{- $imageAlt := .Title -}}
-{{- with .Params.cover.alt -}}
-  {{- $imageAlt = . -}}
+{{- if $isDefaultImage -}}
+  {{- $imageAlt = printf "%s 로고" site.Title -}}
+{{- else -}}
+  {{- with .Params.cover.alt -}}
+    {{- $imageAlt = . -}}
+  {{- end -}}
 {{- end -}}
 {{- $lang := .Site.Language.Lang | default "ko-kr" -}}
 {{- $locale := replace $lang "-" "_" -}}
