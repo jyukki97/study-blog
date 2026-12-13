@@ -12,7 +12,12 @@
 {{- $image := "" -}}
 {{- $isDefaultImage := false -}}
 {{- with .Params.cover.image -}}
-  {{- $image = . | absURL -}}
+  {{- /* 페이지 번들 리소스는 해당 페이지의 실제 공개 URL을 사용한다. */ -}}
+  {{- with $.Resources.Get . -}}
+    {{- $image = .Permalink -}}
+  {{- else -}}
+    {{- $image = . | absURL -}}
+  {{- end -}}
 {{- else -}}
   {{- /* SNS crawler는 SVG를 카드 이미지로 안정적으로 처리하지 못할 수 있다. 기본 카드는 PNG 로고로 고정한다. */ -}}
   {{- $image = "images/logo.png" | absURL -}}
