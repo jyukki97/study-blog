@@ -1201,7 +1201,11 @@
         fetch('/searchindex.json')
             .then(response => response.json())
             .then(data => {
-                const results = data.filter(item => {
+                // 데스크톱과 같은 permalink 기준으로 중복을 제거한다.
+                const uniqueData = data.filter((item, index, self) =>
+                    index === self.findIndex(candidate => candidate.permalink === item.permalink)
+                );
+                const results = uniqueData.filter(item => {
                     const searchContent = item.content.toLowerCase();
                     const searchTitle = item.title.toLowerCase();
                     const searchQuery = query.toLowerCase();
@@ -1214,7 +1218,7 @@
                 if (results.length === 0) {
                     resultsContainer.innerHTML = '<div class="no-results">검색 결과가 없습니다.</div>';
                 } else {
-                    const resultsHtml = results.map(item => {
+                    const resultsHtml = results.slice(0, 10).map(item => {
                         return '<div class="search-result-item">' +
                             '<a href="' + escapeSearchHtml(searchResultUrl(item)) + '">' +
                             '<h3>' + highlightSearchText(item.title, query) + '</h3>' +
