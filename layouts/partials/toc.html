@@ -1,7 +1,7 @@
 {{- $headers := findRE "<h[1-6][^>]* id=\"[^\"]+\"[^>]*>(.|\n])+?</h[1-6]>" .Content -}}
 {{- $has_headers := ge (len $headers) 1 -}}
 {{- if $has_headers -}}
-<div class="toc">
+<div class="toc" role="navigation" aria-label="목차">
     <div class="inner">
         {{- if (.Param "UseHugoToc") }}
         {{- .TableOfContents -}}

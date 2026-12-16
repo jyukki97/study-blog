@@ -17,7 +17,7 @@
         <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
     {{- end }}
 
-    <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+    <img loading="{{ $loading }}"{{ if not $cover.IsSingle }} decoding="async"{{ end }} src="{{ $imgdl }}" alt="{{ $alt }}">
 
     {{- if $addLink }}
         </a>
