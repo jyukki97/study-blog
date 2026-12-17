@@ -167,6 +167,9 @@ banner = ""
 footer = ""
 
 [markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 6
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
