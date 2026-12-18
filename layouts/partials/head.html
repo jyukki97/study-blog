@@ -1,7 +1,9 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex, follow">
+{{- else if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {{- else }}
 <meta name="robots" content="noindex, nofollow">
@@ -48,11 +50,13 @@
 {{- end -}}
 <meta name="description" content="{{ $metaDescription | plainify | htmlUnescape | chomp | truncate 160 }}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
+{{- if ne .Kind "404" -}}
 {{- $canonical := partial "canonical_url.html" . -}}
 <link rel="canonical" href="{{ $canonical }}">
 {{- partial "social_meta.html" . }}
 {{- /* 페이지 구조화 데이터는 본문이 아니라 head에 둬서 crawler가 일관되게 발견한다. */ -}}
 {{- partial "seo_schema.html" . }}
+{{- end }}
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
 {{- end }}

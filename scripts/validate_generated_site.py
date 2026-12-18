@@ -252,7 +252,7 @@ def validate(public_dir: Path) -> tuple[list[str], list[str]]:
             if len(parser.titles) != 1 or not parser.titles[0]:
                 errors.append(f"[seo] 유효한 title이 1개여야 합니다: {rel} -> {parser.titles!r}")
 
-            required_meta = ("description", "author", "og:title", "og:description", "twitter:title")
+            required_meta = ("description", "author") if rel == Path("404.html") else ("description", "author", "og:title", "og:description", "twitter:title")
             for meta_name in required_meta:
                 values = parser.meta_values.get(meta_name, [])
                 if len(values) != 1 or not values[0].strip():
@@ -260,9 +260,15 @@ def validate(public_dir: Path) -> tuple[list[str], list[str]]:
                         f"[seo] 유효한 {meta_name} 메타가 1개여야 합니다: {rel} -> {values!r}"
                     )
 
-            validate_social_images(parser, rel, public_dir, errors)
+            if rel == Path("404.html"):
+                if parser.meta_values.get("robots") != ["noindex, follow"] or parser.canonicals:
+                    errors.append(f"[seo] 404는 noindex, follow이고 canonical이 없어야 합니다: {rel}")
+            else:
+                validate_social_images(parser, rel, public_dir, errors)
 
-            if len(parser.canonicals) != 1:
+            if rel == Path("404.html"):
+                pass
+            elif len(parser.canonicals) != 1:
                 errors.append(f"[canonical] {len(parser.canonicals)}개 발견: {rel}")
             else:
                 canonical_to_pages.setdefault(parser.canonicals[0], []).append(rel)
