@@ -59,9 +59,9 @@ class PageParser(HTMLParser):
         # 404가 발생할 수 있다. descriptor(예: "640w")를 제외하고 링크 검사에 포함한다.
         if values.get("srcset"):
             for candidate in (values["srcset"] or "").split(","):
-                source = candidate.strip().split(maxsplit=1)[0]
-                if source:
-                    self.links.append(source)
+                parts = candidate.strip().split(maxsplit=1)
+                if parts:
+                    self.links.append(parts[0])
         if tag in {"img", "script", "source", "iframe"} and values.get("src"):
             self.links.append(values["src"] or "")
         if tag == "link" and "canonical" in (values.get("rel") or "").split():
